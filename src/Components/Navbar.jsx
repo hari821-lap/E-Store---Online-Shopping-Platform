@@ -25,7 +25,7 @@ const Navbar = () => {
             <li><NavLink to="/adminportal/products">Products</NavLink></li>
             <li><NavLink to="/adminportal/carditems">Cart</NavLink></li>
             <li><NavLink to="/adminportal/addproducts">AddProducts</NavLink></li>
-            <li><button onClick={handleLogout} style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer' }}>LogOut</button></li>
+            <li><button onClick={handleLogout} style={{ background: 'none', border: 'none', color: 'white', cursor: 'pointer' }}>LOGOUT</button></li>
           </ul>
         </div>
       </div>
@@ -34,3 +34,5 @@ const Navbar = () => {
 }
 
 export default Navbar
+
+
