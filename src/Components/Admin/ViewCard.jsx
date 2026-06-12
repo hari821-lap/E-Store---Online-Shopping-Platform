@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import '../../assets/Styles/viewcard.css'
-import { getProductById, getCart, addCartItem } from '../../utils/localData'
+import productAPI from '../../utils/api'
+import { getCart, addCartItem } from '../../utils/localData'
 
 const ViewCard = () => {
 
@@ -11,17 +12,20 @@ const ViewCard = () => {
     let [card, setCard] = useState({});
     let Navigate = useNavigate()
 
-    let fetchApi = () => {
-        const productData = getProductById(productid)
-        setCard(productData || {})
+    let fetchApi = async () => {
+        try {
+            const productData = await productAPI.getById(productid)
+            setCard(productData || {})
+        } catch (error) {
+            console.error('Error fetching product:', error)
+            alert('Failed to load product')
+        }
     }
     useEffect(() => {
         fetchApi()
     }, [productid])
-    // console.log(card)
 
-    let { id, title, price, image, rating, category, description } = card
-    console.log(card)
+    let { id, name, price, imageUrl, description, quantity } = card
 
     let addtoCard = () => {
         let bool = window.confirm("Do you want to add this product to cart?")
@@ -43,18 +47,15 @@ const ViewCard = () => {
             <div className="viewcard-card">
 
                 <div className="viewcard-left">
-
-                    <img src={image} alt={title} />
+                    <img src={imageUrl} alt={name} />
                 </div>
 
                 <div className="viewcard-right">
-                    <h1>{title}</h1>
-                    <div className="viewcard-price">₹ {price}</div>
+                    <h1>{name}</h1>
+                    <div className="viewcard-price">₹ {price?.toFixed(2)}</div>
 
-                    <p>Rating: ⭐ {rating?.rate}</p>
-                    <p>Category: {category}</p>
+                    <p>Quantity in Stock: {quantity}</p>
                     <p className='desc'>{description}</p>
-
 
                     <button className="viewcard-btn" onClick={addtoCard}>Add to Cart</button>
                     <button title='back' className='arrow' onClick={() => { Navigate(`/adminportal/products`) }}>Back</button>
