@@ -10,14 +10,14 @@ const Home = () => {
             <h1>Online Shoping </h1>
 
             <div className="app-buttons">
-              <a href="#" className="app-btn">
+              <a href="https://www.apple.com/in/app-store/" className="app-btn">
                 <img
                   className="im"
                   src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
                   alt="App Store"
                 />
               </a>
-              <a href="#" className="app-btn">
+              <a href="https://play.google.com/store/apps/" className="app-btn">
                 <img
                   className="im"
                   src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
@@ -29,7 +29,7 @@ const Home = () => {
         </div>
       </div>
 
-      {/* ⭐ Extra Content Section */}
+     
       <div className="home-extra">
         <h2>Why Choose Our Store?</h2>
         <p>

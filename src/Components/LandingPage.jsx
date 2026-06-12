@@ -1,80 +1,70 @@
 import React, { useState } from 'react'
 import '../assets/Styles/landingpage.css'
-import { useNavigate } from 'react-router-dom'     // <-- changed
+import { useNavigate, Link } from 'react-router-dom'
 
 const LandingPage = () => {
-  let [form,setForm] =useState({mail:"",pswd:""})
-  const navigate = useNavigate()                    // <-- added
+  const [form, setForm] = useState({ email: '', password: '' })
+  const navigate = useNavigate()
 
-  let handleInput = (e)=>{
-    //todo :collecting the name & values from all input field
-    let keyName =e.target.name
-    let keyValue =e.target.value
-    //console.log(keyName,keyValue)
-
-    ///here,we are collecting the previous value from the 
-    // input field & update new property (key & Pair) for the onject
-      // setForm(preval =>(
-      // {...preval ,keyName :keyValue}))
-
-      setForm({...form ,[keyName]:keyValue})
-
-      //! shorcut to update new key & values pair
-     // setFrom({...form,[e.target.name]:e.target.value})
+  const handleInput = (e) => {
+    const { name, value } = e.target
+    setForm((prev) => ({ ...prev, [name]: value }))
   }
 
-  let handleSumbmit = (e)=>{
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    // todo :collection values from the input field .here form is initial name of useState
-    console.log(form)
-    let {mail,pswd}=form
 
+    const response = await fetch('http://localhost:8080/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(form),
+    })
 
-    let credentials ={
-      email:"Admin@gmail.com",
-      password:"admin123"
+    const data = await response.json()
+    if (response.ok) {
+      navigate('/adminportal')
+    } else {
+      alert(data.message || 'Invalid email or password.')
     }
-
-    let {email ,password} =credentials;
-
-    if( mail === email && pswd ===password){
-      navigate('/adminportal')   // <-- changed
-    }
-    else{
-      alert("Invalid credentials")
-    }
-    
   }
+
   return (
     <>
       <div className="landingpage">
         <div className="bgImage">
           <div className="container">
-          <p > Use the following demo credentials : email:"Admin@gmail.com",pasd:"admin123"</p>
             <div className="left">
-              <h1>welcome to the Online Shopping</h1>
+              <h1>Welcome to the Online Shopping</h1>
               <div className="formbox">
-                <form>
-                  <input type="email" 
-                  placeholder='Enter The Email'
-                  name='mail'
-                  onChange={handleInput}
-                  value={form.mail} />
-                  <input type="password"  
-                  placeholder='Enter the Password'
-                  name='pswd'
-                  onChange={handleInput}
-                  value={form.pswd}/>
+                <form onSubmit={handleSubmit}>
+                  <input
+                    type="email"
+                    placeholder="Enter your email"
+                    name="email"
+                    onChange={handleInput}
+                    value={form.email}
+                  />
+                  <input
+                    type="password"
+                    placeholder="Enter your password"
+                    name="password"
+                    onChange={handleInput}
+                    value={form.password}
+                  />
+                  <button type="submit">Login</button>
 
-                  <button onClick={handleSumbmit}>Login</button>
+                   <p style={{color: 'white', marginBottom: '20px'}}>
+                  Don't have an account? <Link to="/register">Register here</Link>
+                </p>
+
                 </form>
+                
               </div>
             </div>
             <div className="right"></div>
           </div>
-          </div>
+        </div>
       </div>
-
     </>
   )
 }
